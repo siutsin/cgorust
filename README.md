@@ -16,7 +16,7 @@ Go HTTP server with Rust FFI integration, built with Buck2.
 ```bash
 # macOS ARM64
 brew install zstd
-curl -L https://github.com/facebook/buck2/releases/download/2026-01-02/buck2-aarch64-apple-darwin.zst -o /tmp/buck2.zst
+curl -L https://github.com/facebook/buck2/releases/download/latest/buck2-aarch64-apple-darwin.zst -o /tmp/buck2.zst
 zstd -d /tmp/buck2.zst -o ~/.cargo/bin/buck2
 chmod +x ~/.cargo/bin/buck2
 buck2 --version
