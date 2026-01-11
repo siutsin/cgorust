@@ -39,7 +39,7 @@ buck2 run //go:app
 ## Test
 
 ```bash
-buck2 run //go:app & sleep 1 && curl http://localhost:8080/add && kill %1
+make test
 ```
 
 Expected output: `5 + 7 = 12 (computed in Rust)`
