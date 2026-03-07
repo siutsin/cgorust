@@ -14,8 +14,12 @@ run:
 	@echo "Starting server..."
 	@buck2 run //go:app > /dev/null 2>&1 & echo $$! > $(PID_FILE)
 	@echo "Server started with PID $$(cat $(PID_FILE))"
-	@sleep 2
-	@echo "Server ready at http://localhost:$(PORT)"
+	@echo "Waiting for server to be ready..."
+	@for i in $$(seq 1 30); do \
+		curl -s http://localhost:$(PORT)/add > /dev/null 2>&1 && echo "Server ready at http://localhost:$(PORT)" && exit 0; \
+		sleep 1; \
+	done; \
+	echo "Server did not become ready in time"; exit 1
 
 test: run
 	@echo "Testing server..."
